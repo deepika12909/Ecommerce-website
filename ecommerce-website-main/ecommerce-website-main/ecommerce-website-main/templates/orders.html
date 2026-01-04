@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Order History{% endblock %}
+
+{% block content %}
+<h2>Order History</h2>
+
+{% if orders %}
+{% for order in orders %}
+<div class="card mb-3">
+    <div class="card-header">
+        <strong>Order #{{ order.id }}</strong> - {{ order.created_at.strftime('%Y-%m-%d %H:%M') }}
+        <span class="badge bg-primary">{{ order.status }}</span>
+    </div>
+    <div class="card-body">
+        <h6>Items:</h6>
+        <ul>
+            {% for item in order.items %}
+            <li>{{ item.product.name }} x{{ item.quantity }} - ${{ "%.2f"|format(item.price * item.quantity) }}</li>
+            {% endfor %}
+        </ul>
+        <strong>Total: ${{ "%.2f"|format(order.total) }}</strong>
+    </div>
+</div>
+{% endfor %}
+{% else %}
+<p>No orders found. <a href="{{ url_for('home') }}">Start shopping</a></p>
+{% endif %}
+{% endblock %}
